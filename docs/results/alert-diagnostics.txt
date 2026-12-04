@@ -1,0 +1,197 @@
+=== ANOMALIES PER MINUTE ===
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {},
+                "value": [
+                    1796411783.099,
+                    "0"
+                ]
+            }
+        ]
+    }
+}
+=== ALERT RULES ===
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "streaming",
+                "file": "/etc/config/alerting_rules.yml",
+                "rules": [
+                    {
+                        "state": "inactive",
+                        "name": "HighAnomalyRate",
+                        "query": "sum(increase(stream_anomalies_total[1m])) > 5",
+                        "duration": 15,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "summary": "More than five anomalies per minute"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 0.000299833,
+                        "lastEvaluation": "2026-12-04T19:15:46.555751466Z",
+                        "type": "alerting"
+                    }
+                ],
+                "interval": 60,
+                "limit": 0,
+                "evaluationTime": 0.000340625,
+                "lastEvaluation": "2026-12-04T19:15:46.555713383Z"
+            }
+        ]
+    }
+}
+=== ALERTMANAGER CONNECTION ===
+{
+    "status": "success",
+    "data": {
+        "activeAlertmanagers": [
+            {
+                "url": "http://10.244.0.14:9093/api/v2/alerts"
+            }
+        ],
+        "droppedAlertmanagers": [
+            {
+                "url": "http://10.244.0.11:9091/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2:10259/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.9:8080/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.5:53/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.5:53/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.5:9153/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.5:8080/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.5:8181/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2:2381/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.14:8080/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.15:8080/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.15:9090/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.16:3000/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.16:9094/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.16:9094/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.16:6060/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.8:6379/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2:10257/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.13:8080/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.13:8081/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.4/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2:8443/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.6:53/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.6:53/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.6:9153/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.6:8080/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.6:8181/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.3:4443/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2:9100/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.7:80/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.7:443/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.7:8443/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.10:8080/api/v2/alerts"
+            },
+            {
+                "url": "http://10.244.0.2/api/v2/alerts"
+            },
+            {
+                "url": "http://192.168.58.2/api/v2/alerts"
+            }
+        ]
+    }
+}
+=== LOAD TEST RESULTS ===
+POST     /ingest                                                                        17830     0(0.00%) |      9       1     106      9 |  100.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     17830     0(0.00%) |      9       1     106      9 |  100.00        0.00
+
+[2026-12-04 22:13:20,359] Zhukovas-MacBook-Pro/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-04 22:13:20,445] Zhukovas-MacBook-Pro/INFO/locust.main: writing html report to file: docs/results/alert-100.html
+[2026-12-04 22:13:20,447] Zhukovas-MacBook-Pro/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /ingest                                                                        17986     0(0.00%) |      9       1     106      9 |  100.01        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     17986     0(0.00%) |      9       1     106      9 |  100.01        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /ingest                                                                                 9     11     12     13     16     19     24     27     81    100    110  17986
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              9     11     12     13     16     19     24     27     81    100    110  17986
+

@@ -1,0 +1,39 @@
+File: server
+Type: cpu
+Time: 2026-12-04 22:23:08 MSK
+Duration: 30s, Total samples = 40ms ( 0.13%)
+Showing nodes accounting for 40ms, 100% of 40ms total
+      flat  flat%   sum%        cum   cum%
+      10ms 25.00% 25.00%       10ms 25.00%  bufio.(*Writer).Reset (inline)
+      10ms 25.00% 50.00%       10ms 25.00%  io.(*LimitedReader).Read
+      10ms 25.00% 75.00%       10ms 25.00%  runtime.getpid
+      10ms 25.00%   100%       10ms 25.00%  runtime.memclrNoHeapPointers
+         0     0%   100%       10ms 25.00%  github.com/munnerz/goautoneg.ParseAccept
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*Registry).Gather.func1
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*processCollector).Collect
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*processCollector).processCollect
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus/promhttp.HandlerForTransactional.func1
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus/promhttp.InstrumentHandlerCounter.func1
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus/promhttp.InstrumentMetricHandler.InstrumentHandlerInFlight.func1
+         0     0%   100%       10ms 25.00%  github.com/prometheus/common/expfmt.Negotiate
+         0     0%   100%       10ms 25.00%  github.com/prometheus/procfs.Proc.Stat
+         0     0%   100%       10ms 25.00%  github.com/prometheus/procfs/internal/util.ReadFileNoStat
+         0     0%   100%       10ms 25.00%  io.ReadAll
+         0     0%   100%       10ms 25.00%  net/http.(*ServeMux).ServeHTTP
+         0     0%   100%       20ms 50.00%  net/http.(*conn).serve
+         0     0%   100%       10ms 25.00%  net/http.(*response).finishRequest
+         0     0%   100%       10ms 25.00%  net/http.HandlerFunc.ServeHTTP
+         0     0%   100%       10ms 25.00%  net/http.putBufioWriter
+         0     0%   100%       10ms 25.00%  net/http.serverHandler.ServeHTTP
+         0     0%   100%       10ms 25.00%  runtime.(*gcControllerState).enlistWorker
+         0     0%   100%       10ms 25.00%  runtime.(*gcWork).balance
+         0     0%   100%       10ms 25.00%  runtime.gcBgMarkWorker
+         0     0%   100%       10ms 25.00%  runtime.gcBgMarkWorker.func2
+         0     0%   100%       10ms 25.00%  runtime.gcDrain
+         0     0%   100%       10ms 25.00%  runtime.gcDrainMarkWorkerDedicated (inline)
+         0     0%   100%       10ms 25.00%  runtime.makeslice
+         0     0%   100%       10ms 25.00%  runtime.mallocgc
+         0     0%   100%       10ms 25.00%  runtime.preemptM (inline)
+         0     0%   100%       10ms 25.00%  runtime.preemptone
+         0     0%   100%       10ms 25.00%  runtime.signalM
+         0     0%   100%       10ms 25.00%  runtime.systemstack

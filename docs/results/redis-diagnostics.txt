@@ -1,0 +1,22 @@
+=== REDIS VERSION ===
+redis_version:8.10.3
+=== REDIS MEMORY ===
+used_memory_human:3.09M
+maxmemory_human:256.00M
+mem_fragmentation_ratio:10.67
+=== EVICTION POLICY ===
+maxmemory-policy
+noeviction
+=== MEMORY LIMIT ===
+maxmemory
+268435456
+=== CACHE STATISTICS ===
+total_commands_processed:1792938
+expired_keys:2
+expired_keys_active:2
+evicted_keys:0
+keyspace_hits:718645
+keyspace_misses:407
+=== REDIS KEYSPACE ===
+# Keyspace
+db0:keys=402,expires=402,avg_ttl=3422221,subexpiry=0

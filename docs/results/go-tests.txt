@@ -1,0 +1,10 @@
+?   	go-streaming-analytics/cmd/server	[no test files]
+=== RUN   TestWindow
+--- PASS: TestWindow (0.00s)
+=== RUN   TestSynthetic
+    analytics_test.go:57: seed=42 n=5000 TP=50 FP=156 TN=4794 FN=0 forecast_accuracy=98.47% FPR=3.15% recall=100.00%
+--- PASS: TestSynthetic (0.03s)
+PASS
+ok  	go-streaming-analytics/internal/analytics	2.054s
+?   	go-streaming-analytics/internal/service	[no test files]
+?   	go-streaming-analytics/internal/store	[no test files]

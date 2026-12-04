@@ -1,0 +1,37 @@
+server:
+  persistentVolume:
+    enabled: false
+  global:
+    scrape_interval: 5s
+    scrape_timeout: 4s
+alertmanager:
+  enabled: true
+  persistence:
+    enabled: false
+extraScrapeConfigs: |
+  - job_name: stream
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces:
+          names: [streaming]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: stream
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_container_port_name]
+        regex: http
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_phase]
+        regex: Running
+        action: keep
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: streaming
+        rules:
+          - alert: HighAnomalyRate
+            expr: sum(increase(stream_anomalies_total[1m])) > 5
+            for: 15s
+            labels: {severity: warning}
+            annotations:
+              summary: More than five anomalies per minute

@@ -1,0 +1,26 @@
+=== MINIKUBE STATUS ===
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+=== KUBERNETES NODES ===
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+minikube   Ready    control-plane   81s   v1.34.1   192.168.58.2   <none>        Debian GNU/Linux 12 (bookworm)   6.10.14-linuxkit   containerd://2.3.4
+=== SYSTEM PODS ===
+NAMESPACE       NAME                                       READY   STATUS      RESTARTS   AGE
+ingress-nginx   ingress-nginx-admission-create-tb6q4       0/1     Completed   0          70s
+ingress-nginx   ingress-nginx-admission-patch-jjgx4        0/1     Completed   0          70s
+ingress-nginx   ingress-nginx-controller-f547cc9fc-xf9qq   0/1     Running     0          70s
+kube-system     coredns-66bc5c9577-hvlrl                   1/1     Running     0          73s
+kube-system     coredns-66bc5c9577-jt9vz                   1/1     Running     0          73s
+kube-system     etcd-minikube                              1/1     Running     0          79s
+kube-system     kindnet-dxc8g                              1/1     Running     0          73s
+kube-system     kube-apiserver-minikube                    1/1     Running     0          79s
+kube-system     kube-controller-manager-minikube           1/1     Running     0          80s
+kube-system     kube-proxy-6x5h4                           1/1     Running     0          73s
+kube-system     kube-scheduler-minikube                    1/1     Running     0          79s
+kube-system     metrics-server-b85d78fd7-jsd6s             0/1     Running     0          71s
+kube-system     storage-provisioner                        1/1     Running     0          78s

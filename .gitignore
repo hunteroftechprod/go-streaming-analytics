@@ -1,0 +1,40 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.pprof
+
+# Local environment and sensitive files
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kubeconfig
+
+# Temporary runtime artifacts
+*.pid
+docs/results/pf-*.log
+docs/results/k8s-monitoring-live.txt
+
+# Internal infrastructure diagnostics
+docs/results/prometheus-targets.json
+docs/results/grafana-helm.txt
+docs/results/prometheus-helm*.txt
+docs/results/prometheus-recovery.txt
+docs/results/redis-helm.txt
+docs/results/monitoring.pid
+docs/results/pf-*.log
+docs/results/k8s-monitoring-live.txt
+
+# Intermediate profiling experiments
+docs/results/profile-500*
+docs/results/profile-direct-500*
+docs/results/profile-load.log
+docs/results/profile-direct-load.log
+docs/results/cpu-direct.prof
+docs/results/pprof-cpu-direct.txt

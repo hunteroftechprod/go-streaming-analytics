@@ -1,0 +1,38 @@
+=== MONITORING PODS ===
+NAME                                                 READY   STATUS    RESTARTS   AGE
+prometheus-alertmanager-0                            2/2     Running   0          14m
+prometheus-kube-state-metrics-655b987cfc-4mtqg       1/1     Running   0          14m
+prometheus-prometheus-node-exporter-bd57n            1/1     Running   0          14m
+prometheus-prometheus-pushgateway-66df99d5ff-dxnhf   1/1     Running   0          14m
+prometheus-server-6746974588-z2nbr                   2/2     Running   0          42s
+=== PROMETHEUS LOGS ===
+time=2026-12-04T17:50:53.760Z level=INFO source=main.go:1793 msg="updated GOGC" old=100 new=75
+time=2026-12-04T17:50:53.760Z level=INFO source=main.go:830 msg="Leaving GOMAXPROCS=10: CPU quota undefined" component=automaxprocs
+time=2026-12-04T17:50:53.760Z level=INFO source=memlimit.go:177 msg="GOMEMLIMIT is updated" component=automemlimit package=github.com/KimMachineGun/automemlimit/memlimit GOMEMLIMIT=15311451340 previous=9223372036854775807
+time=2026-12-04T17:50:53.760Z level=INFO source=main.go:939 msg="Starting Prometheus Server" mode=server version="(version=3.16.0, branch=HEAD, revision=e2e28adeee2c5883d000fc82aca6008cfbf7e96d)"
+time=2026-12-04T17:50:53.760Z level=INFO source=main.go:944 msg="operational information" build_context="(go=go1.27.3, platform=linux/arm64, user=root@880187fc0808, date=20261105-15:16:01, tags=netgo,builtinassets)" host_details="(Linux 6.10.14-linuxkit #1 SMP Wed Sep 10 06:47:45 UTC 2025 aarch64 prometheus-server-6746974588-z2nbr (none))" fd_limits="(soft=1048576, hard=1048576)" vm_limits="(soft=unlimited, hard=unlimited)"
+time=2026-12-04T17:50:53.813Z level=INFO source=web.go:731 msg="Start listening for connections" component=web address=0.0.0.0:9090
+time=2026-12-04T17:50:53.816Z level=INFO source=main.go:1521 msg="Starting TSDB ..."
+time=2026-12-04T17:50:53.819Z level=INFO source=tls_config.go:395 msg="Listening on" component=web address=[::]:9090
+time=2026-12-04T17:50:53.819Z level=INFO source=tls_config.go:398 msg="TLS is disabled." component=web http2=false address=[::]:9090
+time=2026-12-04T17:50:53.820Z level=INFO source=head.go:762 msg="Replaying on-disk memory mappable chunks if any" component=tsdb
+time=2026-12-04T17:50:53.820Z level=INFO source=head.go:847 msg="On-disk memory mappable chunks replay completed" component=tsdb duration=1µs
+time=2026-12-04T17:50:53.820Z level=INFO source=head.go:855 msg="Replaying WAL, this may take a while" component=tsdb
+time=2026-12-04T17:50:53.820Z level=INFO source=head.go:950 msg="WAL segment loaded" component=tsdb segment=0 maxSegment=0 duration=72.792µs
+time=2026-12-04T17:50:53.820Z level=INFO source=head.go:987 msg="WAL replay completed" component=tsdb checkpoint_replay_duration=7.25µs wal_replay_duration=90µs wbl_replay_duration=41ns chunk_snapshot_load_duration=0s mmap_chunk_replay_duration=1µs total_replay_duration=108.625µs
+time=2026-12-04T17:50:53.821Z level=INFO source=main.go:1542 msg="filesystem information" fs_type=EXT4_SUPER_MAGIC
+time=2026-12-04T17:50:53.821Z level=INFO source=main.go:1545 msg="TSDB started"
+time=2026-12-04T17:50:53.821Z level=INFO source=main.go:1744 msg="Loading configuration file" filename=/etc/config/prometheus.yml
+time=2026-12-04T17:50:53.822Z level=INFO source=main.go:1148 msg="TSDB retention updated" duration=15d size=0B percentage=0
+time=2026-12-04T17:50:53.823Z level=INFO source=kubernetes.go:323 msg="Using pod service account via in-cluster config" component="discovery manager scrape" discovery=kubernetes config=kubernetes-service-endpoints
+time=2026-12-04T17:50:53.823Z level=INFO source=kubernetes.go:323 msg="Using pod service account via in-cluster config" component="discovery manager scrape" discovery=kubernetes config=prometheus-pushgateway
+time=2026-12-04T17:50:53.823Z level=INFO source=kubernetes.go:323 msg="Using pod service account via in-cluster config" component="discovery manager scrape" discovery=kubernetes config=kubernetes-nodes-cadvisor
+time=2026-12-04T17:50:53.823Z level=INFO source=kubernetes.go:323 msg="Using pod service account via in-cluster config" component="discovery manager scrape" discovery=kubernetes config=stream
+time=2026-12-04T17:50:53.823Z level=INFO source=kubernetes.go:323 msg="Using pod service account via in-cluster config" component="discovery manager scrape" discovery=kubernetes config=kubernetes-pods
+time=2026-12-04T17:50:53.824Z level=INFO source=kubernetes.go:323 msg="Using pod service account via in-cluster config" component="discovery manager notify" discovery=kubernetes config=config-0
+time=2026-12-04T17:50:53.825Z level=INFO source=main.go:1786 msg="Completed loading of configuration file" db_storage=29.5µs remote_storage=1.791µs web_handler=416ns query_engine=875ns scrape=250.75µs scrape_sd=630.834µs notify=428.833µs notify_sd=278.167µs rules=1.347459ms tracing=3.208µs filename=/etc/config/prometheus.yml totalDuration=3.984042ms
+time=2026-12-04T17:50:53.825Z level=INFO source=main.go:1506 msg="Server is ready to receive web requests."
+time=2026-12-04T17:50:53.825Z level=INFO source=manager.go:235 msg="Starting rule manager..." component="rule manager"
+=== HPA ===
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream   Deployment/stream   cpu: 1%/70%   2         5         2          19m

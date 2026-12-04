@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stream
+  namespace: streaming
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stream
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: stream
+    spec:
+      containers:
+      - env:
+        - name: ENABLE_PPROF
+          value: "true"
+        envFrom:
+        - configMapRef:
+            name: stream-config
+        image: go-streaming-analytics:local
+        imagePullPolicy: Never
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 10
+        name: stream
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          periodSeconds: 3
+        resources:
+          limits:
+            cpu: "1"
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+status: {}

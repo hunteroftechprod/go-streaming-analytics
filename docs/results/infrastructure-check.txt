@@ -1,0 +1,28 @@
+=== DOCKER CONTAINERS ===
+NAME                                  IMAGE                        COMMAND                  SERVICE      CREATED         STATUS                   PORTS
+go-streaming-analytics-app-1          go-streaming-analytics-app   "/server"                app          6 seconds ago   Up 2 seconds             127.0.0.1:8080->8080/tcp
+go-streaming-analytics-prometheus-1   prom/prometheus:v2.55.1      "/bin/prometheus --c…"   prometheus   6 seconds ago   Up 5 seconds             127.0.0.1:9090->9090/tcp
+go-streaming-analytics-redis-1        redis:7-alpine               "docker-entrypoint.s…"   redis        6 seconds ago   Up 5 seconds (healthy)   6379/tcp
+=== REDIS ===
+PONG
+=== GO SERVICE ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    16  100    16    0     0   4537      0 --:--:-- --:--:-- --:--:--  5333
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Fri, 04 Dec 2026 16:41:18 GMT
+Content-Length: 16
+
+{"status":"ok"}
+
+=== PROMETHEUS ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    30  100    30    0     0  12987      0 --:--:-- --:--:-- --:--:-- 15000
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 16:41:18 GMT
+Content-Length: 30
+Content-Type: text/plain; charset=utf-8
+
+Prometheus Server is Healthy.

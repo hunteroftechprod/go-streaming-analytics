@@ -1,0 +1,73 @@
+goroutine profile: total 24
+16 @ 0x82818 0x5e4ac 0x3a61c8 0x8aaa4
+#	0x3a61c7	go-streaming-analytics/internal/service.(*Service).worker+0xe7	go-streaming-analytics/internal/service/service.go:47
+
+1 @ 0x1b784 0x84770 0x3d012c 0x8aaa4
+#	0x8476f		os/signal.signal_recv+0x2f	runtime/sigqueue.go:152
+#	0x3d012b	os/signal.loop+0x1b		os/signal/signal_unix.go:23
+
+1 @ 0x3fbec 0x81624 0x3bb554 0x3bb370 0x3b8908 0x3cd994 0x3ce2a8 0x243d08 0x245904 0x24e31c 0x242b8c 0x8aaa4
+#	0x3bb553	runtime/pprof.writeRuntimeProfile+0xb3	runtime/pprof/pprof.go:793
+#	0x3bb36f	runtime/pprof.writeGoroutine+0x4f	runtime/pprof/pprof.go:752
+#	0x3b8907	runtime/pprof.(*Profile).WriteTo+0x147	runtime/pprof/pprof.go:374
+#	0x3cd993	net/http/pprof.handler.ServeHTTP+0x443	net/http/pprof/pprof.go:272
+#	0x3ce2a7	net/http/pprof.Index+0xc7		net/http/pprof/pprof.go:388
+#	0x243d07	net/http.HandlerFunc.ServeHTTP+0x37	net/http/server.go:2220
+#	0x245903	net/http.(*ServeMux).ServeHTTP+0x1b3	net/http/server.go:2747
+#	0x24e31b	net/http.serverHandler.ServeHTTP+0xbb	net/http/server.go:3210
+#	0x242b8b	net/http.(*conn).serve+0x4fb		net/http/server.go:2092
+
+1 @ 0x82818 0x16194 0x15d44 0x3d0cd0 0x4acf8 0x8aaa4
+#	0x3d0ccf	main.main+0x56f		go-streaming-analytics/cmd/server/main.go:53
+#	0x4acf7		runtime.main+0x287	runtime/proc.go:272
+
+1 @ 0x82818 0x438a8 0x81ac0 0xe44e8 0xe4ffc 0xe4fed 0xffd18 0x109084 0x23e274 0xc5208 0xc5370 0x242cc4 0x8aaa4
+#	0x81abf		internal/poll.runtime_pollWait+0x9f		runtime/netpoll.go:351
+#	0xe44e7		internal/poll.(*pollDesc).wait+0x27		internal/poll/fd_poll_runtime.go:84
+#	0xe4ffb		internal/poll.(*pollDesc).waitRead+0x1fb	internal/poll/fd_poll_runtime.go:89
+#	0xe4fec		internal/poll.(*FD).Read+0x1ec			internal/poll/fd_unix.go:165
+#	0xffd17		net.(*netFD).Read+0x27				net/fd_posix.go:55
+#	0x109083	net.(*conn).Read+0x33				net/net.go:189
+#	0x23e273	net/http.(*connReader).Read+0x223		net/http/server.go:798
+#	0xc5207		bufio.(*Reader).fill+0xf7			bufio/bufio.go:110
+#	0xc536f		bufio.(*Reader).Peek+0x5f			bufio/bufio.go:148
+#	0x242cc3	net/http.(*conn).serve+0x633			net/http/server.go:2127
+
+1 @ 0x82818 0x438a8 0x81ac0 0xe44e8 0xe5a9c 0xe5a8d 0x100b38 0x110a28 0x10fd7c 0x2473b4 0x2470e4 0x3d0f04 0x8aaa4
+#	0x81abf		internal/poll.runtime_pollWait+0x9f		runtime/netpoll.go:351
+#	0xe44e7		internal/poll.(*pollDesc).wait+0x27		internal/poll/fd_poll_runtime.go:84
+#	0xe5a9b		internal/poll.(*pollDesc).waitRead+0x24b	internal/poll/fd_poll_runtime.go:89
+#	0xe5a8c		internal/poll.(*FD).Accept+0x23c		internal/poll/fd_unix.go:620
+#	0x100b37	net.(*netFD).accept+0x27			net/fd_unix.go:172
+#	0x110a27	net.(*TCPListener).accept+0x27			net/tcpsock_posix.go:159
+#	0x10fd7b	net.(*TCPListener).Accept+0x2b			net/tcpsock.go:372
+#	0x2473b3	net/http.(*Server).Serve+0x293			net/http/server.go:3330
+#	0x2470e3	net/http.(*Server).ListenAndServe+0x83		net/http/server.go:3259
+#	0x3d0f03	main.main.func2+0xc3				go-streaming-analytics/cmd/server/main.go:49
+
+1 @ 0x82818 0x438a8 0x81ac0 0xe44e8 0xe5a9c 0xe5a8d 0x100b38 0x110a28 0x10fd7c 0x2473b4 0x2470e4 0x3d1590 0x3d1591 0x8aaa4
+#	0x81abf		internal/poll.runtime_pollWait+0x9f		runtime/netpoll.go:351
+#	0xe44e7		internal/poll.(*pollDesc).wait+0x27		internal/poll/fd_poll_runtime.go:84
+#	0xe5a9b		internal/poll.(*pollDesc).waitRead+0x24b	internal/poll/fd_poll_runtime.go:89
+#	0xe5a8c		internal/poll.(*FD).Accept+0x23c		internal/poll/fd_unix.go:620
+#	0x100b37	net.(*netFD).accept+0x27			net/fd_unix.go:172
+#	0x110a27	net.(*TCPListener).accept+0x27			net/tcpsock_posix.go:159
+#	0x10fd7b	net.(*TCPListener).Accept+0x2b			net/tcpsock.go:372
+#	0x2473b3	net/http.(*Server).Serve+0x293			net/http/server.go:3330
+#	0x2470e3	net/http.(*Server).ListenAndServe+0x83		net/http/server.go:3259
+#	0x3d158f	net/http.ListenAndServe+0x3f			net/http/server.go:3514
+#	0x3d1590	main.main.func1+0x40				go-streaming-analytics/cmd/server/main.go:45
+
+1 @ 0x82818 0x5e4ac 0x3cfce8 0x8aaa4
+#	0x3cfce7	os/signal.NotifyContext.func1+0x67	os/signal/signal.go:288
+
+1 @ 0x9def0 0x9c530 0xe5020 0xe500d 0xe4ef5 0xffd18 0x109084 0x23dc50 0x8aaa4
+#	0x9deef		syscall.Syscall+0x1f				syscall/syscall_linux.go:73
+#	0x9c52f		syscall.read+0x3f				syscall/zsyscall_linux_arm64.go:736
+#	0xe501f		syscall.Read+0x21f				syscall/syscall_unix.go:183
+#	0xe500c		internal/poll.ignoringEINTRIO+0x20c		internal/poll/fd_unix.go:745
+#	0xe4ef4		internal/poll.(*FD).Read+0xf4			internal/poll/fd_unix.go:161
+#	0xffd17		net.(*netFD).Read+0x27				net/fd_posix.go:55
+#	0x109083	net.(*conn).Read+0x33				net/net.go:189
+#	0x23dc4f	net/http.(*connReader).backgroundRead+0x3f	net/http/server.go:690
+

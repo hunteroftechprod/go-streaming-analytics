@@ -1,0 +1,7 @@
+=== RUN   TestWindow
+--- PASS: TestWindow (0.00s)
+=== RUN   TestSynthetic
+    analytics_test.go:57: seed=42 n=5000 TP=50 FP=156 TN=4794 FN=0 forecast_accuracy=98.47% FPR=3.15% recall=100.00%
+--- PASS: TestSynthetic (0.01s)
+PASS
+ok  	_/mnt/data/go-streaming-analytics/internal/analytics	0.009s

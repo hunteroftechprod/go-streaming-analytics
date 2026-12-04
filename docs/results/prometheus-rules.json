@@ -1,0 +1,35 @@
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "streaming",
+                "file": "/etc/config/alerting_rules.yml",
+                "rules": [
+                    {
+                        "state": "inactive",
+                        "name": "HighAnomalyRate",
+                        "query": "sum(increase(stream_anomalies_total[1m])) > 5",
+                        "duration": 15,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "summary": "More than five anomalies per minute"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 0.000180667,
+                        "lastEvaluation": "2026-12-04T19:07:46.532270341Z",
+                        "type": "alerting"
+                    }
+                ],
+                "interval": 60,
+                "limit": 0,
+                "evaluationTime": 0.0002205,
+                "lastEvaluation": "2026-12-04T19:07:46.532232425Z"
+            }
+        ]
+    }
+}

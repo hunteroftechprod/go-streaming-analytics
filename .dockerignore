@@ -1,0 +1,7 @@
+.git
+.venv
+docs
+k8s
+monitoring
+tests
+scripts

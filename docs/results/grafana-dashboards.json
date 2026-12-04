@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "uid": "stream-overview",
+    "orgId": 1,
+    "title": "Streaming overview",
+    "uri": "db/streaming-overview",
+    "url": "/d/stream-overview/streaming-overview",
+    "slug": "",
+    "type": "dash-db",
+    "tags": [],
+    "isStarred": false,
+    "sortMeta": 0,
+    "isDeleted": false
+  },
+  {
+    "id": 2,
+    "uid": "stream-scaling",
+    "orgId": 1,
+    "title": "Streaming scaling",
+    "uri": "db/streaming-scaling",
+    "url": "/d/stream-scaling/streaming-scaling",
+    "slug": "",
+    "type": "dash-db",
+    "tags": [],
+    "isStarred": false,
+    "sortMeta": 0,
+    "isDeleted": false
+  }
+]

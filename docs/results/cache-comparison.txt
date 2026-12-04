@@ -1,0 +1,10 @@
+=== CACHE BENCHMARK RESULTS ===
+Without cache: 16.6318 ms
+With cache:    11.9061 ms
+Latency reduction: 28.41%
+Target: >= 20%
+STATUS: PASSED
+Requests without cache: 59494
+Requests with cache: 59450
+Failures without cache: 0
+Failures with cache: 0

@@ -1,0 +1,30 @@
+=== HELM RELEASES ===
+NAME      	NAMESPACE 	REVISION	UPDATED                             	STATUS  	CHART            	APP VERSION
+grafana   	monitoring	1       	2026-12-04 20:52:26.710855 +0300 MSK	deployed	grafana-10.5.15  	12.3.1     
+prometheus	monitoring	2       	2026-12-04 20:49:16.04071 +0300 MSK 	failed  	prometheus-31.0.2	v3.16.0    
+redis     	streaming 	1       	2026-12-04 20:30:05.927859 +0300 MSK	deployed	redis-28.3.17    	8.10.3     
+=== MONITORING PODS ===
+NAME                                                 READY   STATUS    RESTARTS   AGE
+grafana-564f6778db-hs4q7                             1/1     Running   0          102s
+prometheus-alertmanager-0                            2/2     Running   0          16m
+prometheus-kube-state-metrics-655b987cfc-4mtqg       1/1     Running   0          16m
+prometheus-prometheus-node-exporter-bd57n            1/1     Running   0          16m
+prometheus-prometheus-pushgateway-66df99d5ff-dxnhf   1/1     Running   0          16m
+prometheus-server-6746974588-z2nbr                   2/2     Running   0          3m15s
+=== MONITORING SERVICES ===
+NAME                                  TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+grafana                               ClusterIP   10.103.124.30    <none>        80/TCP     102s
+prometheus-alertmanager               ClusterIP   10.108.252.240   <none>        9093/TCP   16m
+prometheus-alertmanager-headless      ClusterIP   None             <none>        9093/TCP   16m
+prometheus-kube-state-metrics         ClusterIP   10.101.59.101    <none>        8080/TCP   16m
+prometheus-prometheus-node-exporter   ClusterIP   10.99.184.225    <none>        9100/TCP   16m
+prometheus-prometheus-pushgateway     ClusterIP   10.110.176.143   <none>        9091/TCP   16m
+prometheus-server                     ClusterIP   10.97.247.171    <none>        80/TCP     16m
+=== APPLICATION PODS ===
+NAME                      READY   STATUS    RESTARTS   AGE
+redis-master-0            1/1     Running   0          24m
+stream-67c9469cf4-68gkr   1/1     Running   0          21m
+stream-67c9469cf4-72tl7   1/1     Running   0          21m
+=== HPA ===
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream   Deployment/stream   cpu: 1%/70%   2         5         2          21m

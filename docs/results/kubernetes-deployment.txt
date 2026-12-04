@@ -1,0 +1,16 @@
+=== DEPLOYMENTS ===
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+stream   2/2     2            2           8s
+=== PODS ===
+NAME                      READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+redis-master-0            1/1     Running   0          2m14s   10.244.0.8    minikube   <none>           <none>
+stream-67c9469cf4-68gkr   1/1     Running   0          8s      10.244.0.10   minikube   <none>           <none>
+stream-67c9469cf4-72tl7   1/1     Running   0          8s      10.244.0.9    minikube   <none>           <none>
+=== SERVICES ===
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+redis-headless   ClusterIP   None            <none>        6379/TCP   2m14s
+redis-master     ClusterIP   10.96.217.131   <none>        6379/TCP   2m14s
+stream           ClusterIP   10.110.92.75    <none>        8080/TCP   8s
+=== INGRESS ===
+NAME     CLASS   HOSTS   ADDRESS   PORTS   AGE
+stream   nginx   *                 80      8s

@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: streaming
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stream-config
+  namespace: streaming
+data:
+  REDIS_ADDR: redis-master:6379
+  WORKERS: '16'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stream
+  namespace: streaming
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: stream}
+  template:
+    metadata:
+      labels: {app: stream}
+    spec:
+      containers:
+        - name: stream
+          image: go-streaming-analytics:local
+          imagePullPolicy: Never
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: stream-config}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: '1', memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stream
+  namespace: streaming
+spec:
+  selector: {app: stream}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: stream
+  namespace: streaming
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: stream}
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: stream
+  namespace: streaming
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: stream
+                port: {number: 8080}

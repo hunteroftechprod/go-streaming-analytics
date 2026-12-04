@@ -1,0 +1,41 @@
+{"status":"ok"}
+{"status":"ready"}
+{"metric":{"device_id":"cache-test","timestamp":"2026-12-04T18:10:55Z","cpu":90,"rps":1000},"cpu":{"rolling_average":41,"forecast":40,"standard_deviation":0,"z_score":1.7976931348623157e+308,"anomaly":true,"ready":true},"rps":{"rolling_average":510,"forecast":500,"standard_deviation":0,"z_score":1.7976931348623157e+308,"anomaly":true,"ready":true},"window_size":50}
+
+{"metric":{"device_id":"cache-test","timestamp":"2026-12-04T18:10:55Z","cpu":90,"rps":1000},"cpu":{"rolling_average":41,"forecast":40,"standard_deviation":0,"z_score":1.7976931348623157e+308,"anomaly":true,"ready":true},"rps":{"rolling_average":510,"forecast":500,"standard_deviation":0,"z_score":1.7976931348623157e+308,"anomaly":true,"ready":true},"window_size":50}
+
+{"metric":{"device_id":"cache-test","timestamp":"2026-12-04T18:10:55Z","cpu":90,"rps":1000},"cpu":{"rolling_average":41,"forecast":40,"standard_deviation":0,"z_score":1.7976931348623157e+308,"anomaly":true,"ready":true},"rps":{"rolling_average":510,"forecast":500,"standard_deviation":0,"z_score":1.7976931348623157e+308,"anomaly":true,"ready":true},"window_size":50}
+
+stream_anomalies_total 1
+stream_events_total 26
+stream_http_duration_seconds_bucket{route="analyze",le="0.001"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.0025"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.005"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.01"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.025"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.05"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.1"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.25"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="0.5"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="1"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="2"} 2
+stream_http_duration_seconds_bucket{route="analyze",le="+Inf"} 2
+stream_http_duration_seconds_sum{route="analyze"} 0.00037187600000000004
+stream_http_duration_seconds_count{route="analyze"} 2
+stream_http_duration_seconds_bucket{route="ingest",le="0.001"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.0025"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.005"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.01"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.025"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.05"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.1"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.25"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="0.5"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="1"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="2"} 26
+stream_http_duration_seconds_bucket{route="ingest",le="+Inf"} 26
+stream_http_duration_seconds_sum{route="ingest"} 0.011607165999999997
+stream_http_duration_seconds_count{route="ingest"} 26
+stream_http_requests_total{route="analyze",status="success"} 2
+stream_http_requests_total{route="ingest",status="success"} 26
+stream_queue_depth 0

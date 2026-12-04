@@ -1,0 +1,4 @@
+Release "prometheus" does not exist. Installing it now.
+I1204 20:37:35.106547    7518 warnings.go:107] "Warning: spec.SessionAffinity is ignored for headless services"
+Error: resource Deployment/monitoring/prometheus-server not ready. status: InProgress, message: Available: 0/1
+context deadline exceeded

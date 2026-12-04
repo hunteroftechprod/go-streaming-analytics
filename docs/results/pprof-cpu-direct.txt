@@ -1,0 +1,51 @@
+File: server
+Type: cpu
+Time: 2026-12-04 22:28:00 MSK
+Duration: 60s, Total samples = 40ms (0.067%)
+Showing nodes accounting for 40ms, 100% of 40ms total
+      flat  flat%   sum%        cum   cum%
+      10ms 25.00% 25.00%       10ms 25.00%  github.com/prometheus/common/expfmt.writeNameAndLabelPairs
+      10ms 25.00% 50.00%       10ms 25.00%  net.(*rawConn).Read
+      10ms 25.00% 75.00%       10ms 25.00%  slices.choosePivotOrdered[go.shape.string]
+      10ms 25.00%   100%       10ms 25.00%  sync.(*Pool).pin
+         0     0%   100%       10ms 25.00%  fmt.Fscanf
+         0     0%   100%       10ms 25.00%  fmt.Sscanf (inline)
+         0     0%   100%       10ms 25.00%  fmt.newScanState
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*Registry).Gather
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*Registry).Gather.func1
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*noTransactionGatherer).Gather
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*processCollector).Collect
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus.(*processCollector).processCollect
+         0     0%   100%       10ms 25.00%  github.com/prometheus/client_golang/prometheus/internal.NormalizeMetricFamilies
+         0     0%   100%       20ms 50.00%  github.com/prometheus/client_golang/prometheus/promhttp.HandlerForTransactional.func1
+         0     0%   100%       20ms 50.00%  github.com/prometheus/client_golang/prometheus/promhttp.InstrumentHandlerCounter.func1
+         0     0%   100%       20ms 50.00%  github.com/prometheus/client_golang/prometheus/promhttp.InstrumentMetricHandler.InstrumentHandlerInFlight.func1
+         0     0%   100%       10ms 25.00%  github.com/prometheus/common/expfmt.MetricFamilyToText
+         0     0%   100%       10ms 25.00%  github.com/prometheus/common/expfmt.NewEncoder.func7
+         0     0%   100%       10ms 25.00%  github.com/prometheus/common/expfmt.encoderCloser.Encode
+         0     0%   100%       10ms 25.00%  github.com/prometheus/common/expfmt.writeSample
+         0     0%   100%       10ms 25.00%  github.com/prometheus/procfs.FS.Stat
+         0     0%   100%       10ms 25.00%  github.com/prometheus/procfs.ProcStat.StartTime
+         0     0%   100%       10ms 25.00%  github.com/prometheus/procfs.parseCPUStat
+         0     0%   100%       10ms 25.00%  github.com/prometheus/procfs.parseStat
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.(*Client).Process
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.(*baseClient)._getConn
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.(*baseClient)._process
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.(*baseClient).getConn
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.(*baseClient).process
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.(*baseClient).withConn
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.(*hooksMixin).processHook (inline)
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9.cmdable.Ping
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9/internal/pool.(*ConnPool).Get
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9/internal/pool.(*ConnPool).isHealthyConn
+         0     0%   100%       10ms 25.00%  github.com/redis/go-redis/v9/internal/pool.connCheck
+         0     0%   100%       10ms 25.00%  go-streaming-analytics/internal/service.(*Service).Ready
+         0     0%   100%       30ms 75.00%  net/http.(*ServeMux).ServeHTTP
+         0     0%   100%       30ms 75.00%  net/http.(*conn).serve
+         0     0%   100%       30ms 75.00%  net/http.HandlerFunc.ServeHTTP
+         0     0%   100%       30ms 75.00%  net/http.serverHandler.ServeHTTP
+         0     0%   100%       10ms 25.00%  slices.Sort[go.shape.[]string,go.shape.string] (inline)
+         0     0%   100%       10ms 25.00%  slices.pdqsortOrdered[go.shape.string]
+         0     0%   100%       10ms 25.00%  sort.Strings (inline)
+         0     0%   100%       10ms 25.00%  sort.stringsImpl
+         0     0%   100%       10ms 25.00%  sync.(*Pool).Get

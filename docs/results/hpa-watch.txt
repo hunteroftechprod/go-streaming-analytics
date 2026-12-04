@@ -1,0 +1,27 @@
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+stream   Deployment/stream   cpu: 1%/70%   2         5         2          50m
+stream   Deployment/stream   cpu: 136%/70%   2         5         2          52m
+stream   Deployment/stream   cpu: 136%/70%   2         5         4          52m
+stream   Deployment/stream   cpu: 85%/70%    2         5         4          53m
+stream   Deployment/stream   cpu: 66%/70%    2         5         4          54m
+stream   Deployment/stream   cpu: 67%/70%    2         5         4          55m
+stream   Deployment/stream   cpu: 66%/70%    2         5         4          56m
+stream   Deployment/stream   cpu: 9%/70%     2         5         4          57m
+stream   Deployment/stream   cpu: 1%/70%     2         5         4          58m
+stream   Deployment/stream   cpu: 1%/70%     2         5         4          62m
+stream   Deployment/stream   cpu: 1%/70%     2         5         2          62m
+stream   Deployment/stream   cpu: 116%/70%   2         5         2          75m
+stream   Deployment/stream   cpu: 116%/70%   2         5         4          75m
+stream   Deployment/stream   cpu: 81%/70%    2         5         4          76m
+stream   Deployment/stream   cpu: 68%/70%    2         5         4          77m
+stream   Deployment/stream   cpu: 67%/70%    2         5         4          79m
+stream   Deployment/stream   cpu: 17%/70%    2         5         4          80m
+stream   Deployment/stream   cpu: 1%/70%     2         5         4          81m
+stream   Deployment/stream   cpu: 1%/70%     2         5         4          85m
+stream   Deployment/stream   cpu: 1%/70%     2         5         2          85m
+stream   Deployment/stream   cpu: 46%/70%    2         5         2          99m
+stream   Deployment/stream   cpu: 40%/70%    2         5         2          100m
+stream   Deployment/stream   cpu: 27%/70%    2         5         2          101m
+stream   Deployment/stream   cpu: 1%/70%     2         5         2          102m
+stream   Deployment/stream   cpu: 1%/70%     2         5         2          106m
+stream   Deployment/stream   cpu: 3%/70%     2         5         2          106m

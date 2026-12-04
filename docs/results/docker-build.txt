@@ -1,0 +1,60 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 339B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 3.8s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.21
+#3 DONE 3.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 85B 0.0s done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#6 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 0.0s done
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 25.32kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 DONE 0.0s
+
+#10 [stage-1 2/3] RUN adduser -D -u 10001 app
+#10 DONE 0.1s
+
+#11 [build 4/6] RUN go mod download
+#11 DONE 10.5s
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.0s
+
+#13 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /server ./cmd/server
+#13 DONE 5.2s
+
+#14 [stage-1 3/3] COPY --from=build /server /server
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:35da96d7dd197f5ae0f672e3e88e4809ab4ea5c3b16ccbf11d2d7fca88074542
+#15 exporting manifest sha256:35da96d7dd197f5ae0f672e3e88e4809ab4ea5c3b16ccbf11d2d7fca88074542 done
+#15 exporting config sha256:95f4dfa4fde2491d33e33e556046e9db7178d11e9b9c5dcee55598507c215d53 done
+#15 exporting attestation manifest sha256:2c208ad200108dc44cd508db72a930eadb50e4e15205f261199ccf0a26759a30 done
+#15 exporting manifest list sha256:ecc18a207d16517fa8bee13a2683a30c9ec7084aa487d83a80943c117db23012 done
+#15 naming to docker.io/library/go-streaming-analytics:local done
+#15 unpacking to docker.io/library/go-streaming-analytics:local 0.0s done
+#15 DONE 0.3s
